@@ -234,6 +234,12 @@ Optional startup timing sample:
 for i in 1 2 3; do /usr/bin/time -p zsh -lic 'exit'; done
 ```
 
+## Support
+
+If this project is useful to you, you can buy me a coffee.
+
+<a href="https://buymeacoffee.com/frankmenger"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="44"></a>
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
