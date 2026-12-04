@@ -1,5 +1,26 @@
 # ~/.config/spaceship/spaceship.zsh
 
+# OS logo (Nerd Font) for the host prefix and the prompt character:
+# Apple on macOS, the distribution's own logo on Linux (from /etc/os-release),
+# Tux for any other Linux.
+_zsh_config_os_logo() {
+    if [[ "$OSTYPE" == darwin* ]]; then
+        print -rn -- $'\uf179'
+        return
+    fi
+    local id=""
+    [[ -r /etc/os-release ]] && id=$(. /etc/os-release 2>/dev/null; print -r -- "${ID:-}")
+    case "$id" in
+        ubuntu) print -rn -- $'\uf31b' ;;
+        debian) print -rn -- $'\uf306' ;;
+        fedora) print -rn -- $'\uf30a' ;;
+        arch) print -rn -- $'\uf303' ;;
+        *) print -rn -- $'\uf17c' ;;
+    esac
+}
+typeset -g ZSH_CONFIG_OS_LOGO="$(_zsh_config_os_logo)"
+unfunction _zsh_config_os_logo
+
 # Base display settings
 SPACESHIP_PROMPT_ADD_NEWLINE=true
 SPACESHIP_PROMPT_SEPARATE_LINE=true
@@ -24,7 +45,7 @@ SPACESHIP_USER_COLOR_ROOT="red"
 
 # Host display
 SPACESHIP_HOST_SHOW=true
-SPACESHIP_HOST_PREFIX=$'\uf179 '
+SPACESHIP_HOST_PREFIX="$ZSH_CONFIG_OS_LOGO "
 SPACESHIP_HOST_SUFFIX="$SPACESHIP_PROMPT_DEFAULT_SUFFIX"
 SPACESHIP_HOST_COLOR="green"
 
@@ -53,7 +74,7 @@ SPACESHIP_EXIT_CODE_COLOR="red"
 # Prompt character
 SPACESHIP_CHAR_PREFIX=""
 SPACESHIP_CHAR_SUFFIX=" "
-SPACESHIP_CHAR_SYMBOL=$'\uf179'  # Apple logo only; suffix provides spacing
+SPACESHIP_CHAR_SYMBOL="$ZSH_CONFIG_OS_LOGO"  # OS logo only; suffix provides spacing
 SPACESHIP_CHAR_COLOR_SUCCESS="green"
 SPACESHIP_CHAR_COLOR_FAILURE="red"
 SPACESHIP_CHAR_COLOR_SECONDARY="yellow"
